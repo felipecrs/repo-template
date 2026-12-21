@@ -25,7 +25,8 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+          # Pin to the PR head commit: a fork's branch name only exists in the fork, but the commit is fetchable from this repository.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref_name }}
 
       - name: Detect Project Components
         id: detect
